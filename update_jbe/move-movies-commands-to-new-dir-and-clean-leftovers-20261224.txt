@@ -1,0 +1,32 @@
+mkdir $MJBN/movies-search-check-edit
+mv $MJBN/capitalize-and-sort-* $MJBN/movies-search-check-edit/
+ls -d $MJBN/check-if-*m*v*s*
+mv $MJBN/check-if-*m*v*s* $MJBN/movies-search-check-edit/
+mv $MJBN/seivom-clean.sh $MJBN/movies-search-check-edit/
+grep -irl seivom * | sort
+cd
+cd .local/bin/
+broken-symlinks-list | sed 's/: .*//'
+broken-symlinks-list | sed 's/: .*//' | xargs -ro rm -v
+broken-symlinks-list
+cd $MJBN/movies-search-check-edit/
+for FFF in *sh; do softlink1-fname-to-ulb $FFF; done
+cd capitalize-and-sort-string/
+softlink1-fname-to-ulb capitalize-and-sort-string.sh
+cd check-if-movie-from-file-in-svm/
+softlink1-fname-to-ulb check-if-movie-from-file-in-svm.sh
+ll
+cd ..
+cp -r movies-search-check-edit/ $MGMJBN/
+[ejm]gmjbn
+gt-dest-src-diffs
+gt-dest-src-diffs | grep 'No such'
+gt-dest-src-diffs | grep 'No such' | /sed 's/^.*\(/.*\):.*/\1/'
+gt-dest-src-diffs | grep 'No such' | sed 's/^.*\(/.*\):.*/\1/'
+gt-dest-src-diffs | grep 'No such' | sed 's/^.*\(\/.*\):.*/\1/'
+gt-dest-src-diffs | grep 'No such' | sed 's/^.*\/\(.*\):.*/\1/'
+gt-dest-src-diffs | grep 'No such' | sed 's/^.*\/\(.*\):.*/\1/' | xargs -ro rm -v
+gt-diffs-check-all
+gyes-gadd-push
+# ---
+
